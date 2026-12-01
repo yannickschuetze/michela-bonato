@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-01T15:14:46.273Z",
+        "reason": "Claude triage: full-bleed tinted sections #leistungen/#preisliste inset content via .container (min 12px side gutter on 390px, 3.25rem+ vertical padding); text is not flush"
+      }
+    ]
+  }
+}

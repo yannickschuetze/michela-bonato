@@ -57,13 +57,20 @@
 }
 
 :root {
-  --bg: #fffdf8;
-  --bg-alt: #f7f1e6;
-  --text: #2d2923;
-  --muted: #655d53;
-  --line: #e8dcc7;
-  --accent: #b08a55;
-  --shadow: 0 16px 40px rgba(42, 33, 20, 0.08);
+  /* Taken from the logo: warm white ground, the cream of the "mb" script, black lettering. */
+  --bg: #fffdfb;
+  --bg-alt: #f9f1e4;
+  --surface: #ffffff;
+  --cream: #eddbc2;
+  --cream-tint: #f4e7d4;
+  --text: #1f1d1b;
+  --muted: #5f584f;
+  --line: #ecddc7;
+  --accent: #1f1d1b;
+  --accent-strong: #000000;
+  --taupe: #6e5f4b;
+  --sand: #c0a072;
+  --shadow: 0 16px 40px rgba(31, 29, 27, 0.06);
 }
 
 * {
@@ -79,8 +86,9 @@ body {
   margin: 0;
   font-family: "DM Sans", sans-serif;
   color: var(--text);
-  background: radial-gradient(circle at top right, #fff8ed 0%, var(--bg) 45%);
-  line-height: 1.6;
+  background: var(--bg);
+  font-size: 1.0625rem;
+  line-height: 1.65;
 }
 
 .img {
@@ -92,10 +100,6 @@ body {
   box-shadow: var(--shadow);
 }
 
-.img-whatsapp {
-  width: 200px;
-}
-
 .container {
   width: min(1100px, 92%);
   margin: 0 auto;
@@ -105,8 +109,7 @@ body {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(255, 253, 248, 0.92);
-  backdrop-filter: blur(8px);
+  background: var(--bg);
   border-bottom: 1px solid var(--line);
 }
 
@@ -158,44 +161,30 @@ body {
 
 .menu a:hover,
 .menu a:focus-visible {
-  color: var(--accent);
+  color: var(--taupe);
 }
 
 .hero,
 .section {
-  padding: 5.5rem 0;
+  padding: clamp(3.25rem, 6vw, 6rem) 0;
 }
 
 .opening-notice {
-  padding: 0.85rem 0;
   background: var(--bg-alt);
   border-bottom: 1px solid var(--line);
 }
 
 .opening-notice-content {
   display: grid;
-  grid-template-columns: minmax(9rem, 0.42fr) 1fr;
-  gap: 1.5rem;
-  align-items: center;
-  padding: 1.5rem 2rem;
-  border: 1px solid var(--line);
-  border-left: 4px solid var(--accent);
-  border-radius: 14px;
-  background: #fffaf2;
-}
-
-.opening-notice-label {
-  margin: 0;
-  color: var(--accent);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: start;
+  gap: clamp(1rem, 5vw, 5rem);
+  padding-block: clamp(1.25rem, 3vw, 2.25rem);
 }
 
 .opening-notice h2 {
   margin-bottom: 0.5rem;
-  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-size: clamp(1.45rem, 2.25vw, 2.05rem);
 }
 
 .opening-notice p {
@@ -215,24 +204,19 @@ body {
   align-items: center;
 }
 
-.kicker {
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--muted);
-  font-size: 0.8rem;
-  margin: 0;
-}
-
 h1,
 h2,
 h3 {
   font-family: "Playfair Display", serif;
   line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
   margin-top: 0;
 }
 
 h1 {
-  font-size: clamp(2.3rem, 5vw, 4rem);
+  font-size: clamp(3.4rem, 7vw, 6rem);
   margin-bottom: 1rem;
 }
 
@@ -254,99 +238,80 @@ h3,
 }
 
 .card {
-  background: #fff;
-  border: 1px solid var(--line);
-  padding: 1.4rem;
-  border-radius: 14px;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--sand);
 }
+.card p { max-width: 36ch; margin-bottom: 0; }
+#leistungen { background: var(--bg-alt); }
+.cards { column-gap: clamp(1.25rem, 4vw, 3.5rem); }
+#leistungen h2 { margin-bottom: 2rem; }
 
-.gallery-section {
-  overflow: hidden;
-}
-
+.gallery-section { padding-top: 0; }
 .gallery-band {
-  width: min(1320px, calc(100vw - 48px));
+  width: min(1100px, 92%);
   margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  align-items: center;
+  gap: clamp(0.65rem, 2vw, 1.5rem);
+}
+.gallery-card { margin: 0; }
+/* A small closing section after the photo band, pointing to Instagram. */
+.instagram-section { padding-block: 0 clamp(3rem, 6vw, 5rem); }
+.instagram-inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  padding: 0 0.75rem;
+  gap: 1rem clamp(1.25rem, 3vw, 2rem);
+  padding-top: clamp(1.75rem, 4vw, 2.75rem);
+  border-top: 1px solid var(--line);
+  text-align: center;
 }
-
-.gallery-card {
-  position: relative;
-  margin: 0;
-  overflow: hidden;
-  border-radius: 24px;
-  border: 3px solid rgba(176, 138, 85, 0.16);
-  background: #fff;
-  box-shadow: 0 24px 54px rgba(42, 33, 20, 0.14);
-  flex: 0 1 31%;
+.instagram-inner h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0; }
+.instagram-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0.6rem 1.25rem;
+  border: 1px solid var(--sand);
+  border-radius: 999px;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s ease;
 }
-
-.gallery-card-one {
-  z-index: 2;
-}
-
-.gallery-card-two {
-  margin-left: -3.5%;
-  margin-right: -3.5%;
-  transform: translateY(1.2rem);
-  z-index: 3;
-}
-
-.gallery-card-three {
-  z-index: 1;
-}
-
+.instagram-link:hover { border-color: var(--text); }
+.instagram-link-icon { width: 18px; height: 18px; fill: currentColor; flex: none; }
+.instagram-link-arrow { width: 16px; height: 16px; flex: none; }
 .gallery-image {
   width: 100%;
-  aspect-ratio: 4 / 4.8;
-  object-fit: cover;
   display: block;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 3px;
 }
-
-.section-alt {
-  background: linear-gradient(120deg, var(--bg-alt) 0%, #fefbf4 100%);
-}
-
+.section-alt { background: var(--bg-alt); }
 .btn {
   display: inline-block;
   text-decoration: none;
-  color: #fff;
-  background: var(--text);
+  color: var(--bg);
+  background: var(--accent);
   border-radius: 999px;
   padding: 0.75rem 1.25rem;
   margin-top: 0.75rem;
-  transition: transform 0.2s ease, opacity 0.2s ease;
+  transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
 .btn:hover,
 .btn:focus-visible {
   transform: translateY(-1px);
-  opacity: 0.92;
-}
-
-.btn-light {
-  background: #8f6f43;
-}
-
-.btn-outline {
-  background: transparent;
-  color: var(--text);
-  border: 1px solid rgba(45, 41, 35, 0.18);
+  background: var(--accent-strong);
 }
 
 .contact a:not(.btn) {
-  color: #7a5f39;
-}
-
-.contact .btn {
-  color: #fff;
-}
-
-.contact .btn-outline {
-  color: var(--text);
+  color: var(--accent);
 }
 
 .contact-intro {
@@ -363,40 +328,37 @@ h3,
   margin: 0;
 }
 
-.contact-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.85rem;
-  justify-content: flex-end;
-}
-
 .contact-grid {
   display: grid;
-  grid-template-columns: 1.3fr repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
+  /* Booking card beside the terrace photo; address and hours sit beneath them. */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+  gap: 1.25rem clamp(1.25rem, 3vw, 2.5rem);
 }
 
 .contact-card {
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(176, 138, 85, 0.18);
   padding: 1.5rem;
-  border-radius: 22px;
-  box-shadow: 0 18px 44px rgba(77, 56, 28, 0.08);
+  border-top: 1px solid var(--line);
 }
-
 .contact-card-highlight {
-  background:
-    radial-gradient(circle at top right, rgba(255, 247, 230, 0.95), transparent 38%),
-    linear-gradient(135deg, #fffaf1 0%, #fff 100%);
-  grid-row: span 2;
+  border: 0;
+  background: var(--cream-tint);
+  color: var(--text);
+  border-radius: 12px;
 }
-
+@media (min-width: 901px) {
+  /* Photo row matches the appointment card's own content instead of stretching it. */
+  .contact-photo-card { min-height: 0; }
+  .contact-photo-card .contact-photo { position: absolute; inset: 0; height: 100%; min-height: 0; }
+}
 .contact-photo-card {
   position: relative;
   overflow: hidden;
+  overflow: clip;
   min-height: 320px;
   padding: 0;
-  grid-column: 2 / 4;
+  border: 0;
+  border-radius: 10px;
+  grid-column: 2;
   grid-row: 1;
 }
 
@@ -408,23 +370,10 @@ h3,
   display: block;
 }
 
-.contact-eyebrow {
-  display: inline-flex;
-  padding: 0.35rem 0.7rem;
-  margin-bottom: 0.9rem;
-  border-radius: 999px;
-  background: #f4e7cf;
-  color: #7a5f39;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
 .contact-card svg {
-  width: 22px;
-  height: 22px;
-  flex: 0 0 22px;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
   fill: currentColor;
 }
 
@@ -440,63 +389,47 @@ h3,
   margin-bottom: 0;
 }
 
+/* Plain info cards align with the section edge; only the tinted card is inset. */
+.contact-card:not(.contact-card-highlight):not(.contact-photo-card) { padding-inline: 0; }
+
 .contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.4rem 0 0;
   display: grid;
-  gap: 0.85rem;
-  margin: 1.2rem 0 1.4rem;
+  gap: 0.35rem;
 }
 
-.contact-item {
+/* WhatsApp is the primary channel: same black pill as the header booking link. */
+.contact-whatsapp {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  padding: 0.8rem 0.9rem;
-  border-radius: 16px;
-  background: rgba(244, 231, 207, 0.45);
-  color: var(--text);
-}
-
-.contact-item a {
+  margin: 0;
+  padding: 0.85rem 1.25rem;
   font-weight: 600;
-  text-decoration: none;
+  line-height: 1.3;
 }
+.contact-number { font-weight: 400; font-variant-numeric: tabular-nums; }
 
-.contact-note {
-  color: var(--muted);
-}
-
-.hours-list {
-  display: grid;
-  gap: 0.9rem;
-  margin: 1.15rem 0 1rem;
-}
-
-.hours-row {
+.contact .contact-phone {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 1rem;
-  padding-bottom: 0.8rem;
-  border-bottom: 1px solid var(--line);
+  gap: 0.75rem;
+  min-height: 44px;
+  padding-inline: 1.25rem;
+  color: var(--text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-decoration: underline;
+  text-decoration-color: var(--sand);
 }
-
-.hours-row:last-child {
-  padding-bottom: 0;
-  border-bottom: 0;
-}
-
-.hours-row span {
-  color: var(--muted);
-}
-
-.hours-row strong {
-  font-size: 1rem;
-}
+.contact .contact-phone:hover { text-decoration-color: currentColor; }
 
 .site-footer {
   border-top: 1px solid var(--line);
   padding: 1.25rem 0;
-  background: #fffdf9;
+  background: var(--bg-alt);
 }
 
 .footer-wrap {
@@ -504,23 +437,126 @@ h3,
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
+  flex-wrap: wrap;
 }
 
 .footer-wrap a {
   color: var(--text);
 }
+.footer-wrap p { margin: 0; }
+@media (max-width: 560px) { .footer-wrap { row-gap: 0.25rem; } }
+.footer-links { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+.footer-instagram { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; }
+.footer-icon { width: 18px; height: 18px; fill: currentColor; flex: none; }
 
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
 }
 
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
+a { text-underline-offset: 0.2em; }
+p { text-wrap: pretty; }
+.nowrap { white-space: nowrap; }
+
+.header-booking {
+  margin: 0 0 0 auto;
+  white-space: nowrap;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.25;
 }
 
+.nav-wrap { gap: 1.5rem; }
+.text-link { color: var(--accent); font-weight: 600; }
+#salon-hours { scroll-margin-top: 2rem; }
+.notice-message { max-width: 72ch; }
+.opening-notice .notice-message p + p { margin-top: 0.65rem; }
+
+.price-wrap {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+  align-items: start;
+}
+.price-photo { margin-top: 1.5rem; aspect-ratio: 4 / 3; }
+.price-groups details { border-top: 1px solid var(--line); }
+.price-groups details:last-child { border-bottom: 1px solid var(--line); }
+.price-groups summary {
+  cursor: pointer;
+  padding: 1rem 0;
+  font: 600 clamp(1.12rem, 2vw, 1.5rem) / 1.4 "Playfair Display", serif;
+}
+.price-groups summary:hover { color: var(--taupe); }
+.price-groups summary::marker { color: var(--sand); font-size: 0.75em; }
+.price-groups table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.price-groups th, .price-groups td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.6rem 0.25rem;
+  text-align: right;
+}
+.price-groups th:first-child { padding-left: 0; text-align: left; }
+.price-groups td { white-space: nowrap; }
+.price-groups td + td { padding-left: 0.75rem; }
+.price-groups thead { color: var(--muted); font-size: 0.85rem; }
+.price-groups tbody th { font-weight: 500; }
+.price-groups small { display: block; color: var(--muted); font-weight: 400; }
+.price-groups thead th { white-space: nowrap; }
+/* Related treatments sit together; a wider gap separates each set. */
+.price-groups tbody + tbody tr:first-child > * { padding-top: 1.35rem; }
+.price-groups tbody:not(:last-child) tr:last-child > * { border-bottom-color: var(--sand); }
+@media (min-width: 901px) {
+  .price-intro { position: sticky; top: 110px; }
+}
+
+
+::selection { background: var(--cream); color: var(--text); }
+html { accent-color: var(--accent); caret-color: var(--accent); }
+.skip-link { position: fixed; top: -8rem; left: 1rem; z-index: 100; }
+.skip-link:focus { top: 1rem; padding: .6rem 1rem; background: var(--bg); }
+a { color: var(--accent); text-decoration-color: var(--sand); }
+a:hover { text-decoration-color: currentColor; }
+.hero-grid, .about { gap: clamp(2rem, 6vw, 5rem); }
+.hero-copy { max-width: 44ch; }
+/* The hand-written "mb" from the logo sits behind the salon name, as it does on the sign. */
+.hero { overflow-x: clip; }
+.hero-copy { position: relative; isolation: isolate; }
+.hero-signature {
+  position: absolute;
+  z-index: -1;
+  top: -3.5rem;
+  left: clamp(4rem, 9vw, 8.5rem);
+  width: clamp(12rem, 24vw, 21rem);
+  height: auto;
+  fill: var(--cream);
+  stroke: var(--sand);
+  stroke-width: 0;
+  pointer-events: none;
+}
+.hero h1 { line-height: .98; margin-bottom: 1.4rem; }
+.hero-location {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.3rem, 2.3vw, 1.8rem);
+  color: var(--taupe);
+  margin-block: 0 .75rem;
+}
+.hero-media {
+  aspect-ratio: 1 / 1;
+  object-position: center 42%;
+  border-radius: 40% 40% 4px 4px;
+  box-shadow: none;
+}
+.about .img { aspect-ratio: 5 / 4; }
+.about p { max-width: 45ch; }
+#salon-hours { padding-block: .55rem; border-block: 1px solid var(--line); }
+.legal .legal-copy { max-width: 66ch; overflow-wrap: anywhere; }
+.legal h1 { font-size: clamp(2.75rem, 6vw, 4.5rem); }
+.legal h2 { font-size: 1.8rem; margin-top: 2.4rem; }
+.legal h3 { font-size: 1.35rem; margin-top: 1.8rem; }
+.legal-copy > p { margin-block: 1rem; }
 @media (max-width: 900px) {
   .site-header {
     position: sticky;
@@ -535,7 +571,7 @@ h3,
     z-index: 41;
   }
 
-  .nav-wrap nav {
+  .menu-ready .nav-wrap nav {
     display: none;
     position: absolute;
     top: calc(100% - 0.1rem);
@@ -546,7 +582,7 @@ h3,
     z-index: 42;
   }
 
-  .nav-wrap nav.is-open {
+  .menu-ready .nav-wrap nav.is-open {
     display: block;
   }
 
@@ -555,7 +591,7 @@ h3,
     max-width: calc(100% - 72px);
   }
 
-  .menu-toggle {
+  .menu-ready .menu-toggle {
     display: inline-flex;
     flex-direction: column;
     align-items: center;
@@ -564,9 +600,9 @@ h3,
     width: 46px;
     height: 46px;
     border-radius: 50%;
-    border: 1px solid rgba(176, 138, 85, 0.22);
-    background: rgba(255, 250, 243, 0.95);
-    box-shadow: 0 10px 24px rgba(77, 56, 28, 0.08);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: 0 10px 24px rgba(31, 29, 27, 0.07);
   }
 
   .menu-toggle[aria-expanded="true"] span:nth-child(1) {
@@ -594,21 +630,14 @@ h3,
     gap: 0.45rem;
   }
 
-  .hero-copy {
-    order: 2;
-  }
+  .hero-copy { max-width: 52ch; }
 
   .hero-media {
-    order: 1;
     aspect-ratio: 4 / 3;
   }
 
-  .contact-card-highlight,
   .contact-photo-card {
     grid-row: auto;
-  }
-
-  .contact-photo-card {
     grid-column: auto;
     min-height: 280px;
   }
@@ -622,16 +651,7 @@ h3,
     flex-direction: column;
   }
 
-  .contact-actions {
-    justify-content: flex-start;
-  }
-
-  .gallery-band {
-    width: min(1100px, 92%);
-    display: grid;
-    gap: 1rem;
-    padding: 0;
-  }
+  .gallery-section { padding-top: 0; }
 
   .gallery-card {
     transform: none;
@@ -644,10 +664,10 @@ h3,
     gap: 0.55rem;
     width: 100%;
     padding: 0.8rem;
-    border: 1px solid rgba(176, 138, 85, 0.18);
+    border: 1px solid var(--line);
     border-radius: 22px;
-    background: rgba(255, 250, 243, 0.92);
-    box-shadow: 0 14px 30px rgba(77, 56, 28, 0.08);
+    background: var(--bg);
+    box-shadow: 0 14px 30px rgba(31, 29, 27, 0.07);
   }
 
   .menu li {
@@ -659,11 +679,11 @@ h3,
     padding: 0.9rem 1rem;
     border-radius: 16px;
     text-align: left;
-    background: #fff;
+    background: var(--surface);
     border: 1px solid var(--line);
     font-size: 0.96rem;
     line-height: 1.25;
-    box-shadow: 0 8px 18px rgba(42, 33, 20, 0.05);
+    box-shadow: 0 8px 18px rgba(31, 29, 27, 0.04);
   }
 
   .hero,
@@ -674,7 +694,7 @@ h3,
 
 @media (max-width: 560px) {
   .container {
-    width: min(1100px, calc(100% - 24px));
+    width: min(1100px, calc(100% - 32px));
   }
 
   .nav-wrap {
@@ -683,6 +703,7 @@ h3,
   }
 
   .brand {
+    line-height: 1.2;
     font-size: 1.15rem;
   }
 
@@ -692,11 +713,11 @@ h3,
   }
 
   .hero {
-    padding-top: 1.25rem;
+    padding-top: 2.75rem;
   }
 
   .hero-grid {
-    gap: 1.5rem;
+    gap: 2rem;
   }
 
   .hero-media {
@@ -707,22 +728,168 @@ h3,
     border-radius: 18px;
   }
 
-  .contact-card {
-    padding: 1.25rem;
+  .contact-card:not(.contact-photo-card) { padding: 1.25rem; }
+  .card p { max-width: none; }
+
+  /* Same words, same quiet tone: just set tighter so the salon itself starts on the first screen. */
+  .opening-notice-content { padding-block: 1rem 1.1rem; gap: 0.35rem; }
+  .opening-notice h2 { font-size: 1.3rem; margin-bottom: 0.4rem; }
+  .notice-message { font-size: 0.9375rem; line-height: 1.5; }
+  .opening-notice .notice-message p + p { margin-top: 0.5rem; }
+  #salon-hours { padding-block: 0.4rem; }
+  .hero { padding-top: 2rem; }
+  .gallery-section { padding-top: 0; }
+
+}
+
+@media (max-width: 900px) {
+  .nav-wrap { gap: 0.65rem; }
+  .header-booking { padding: 0.65rem 0.85rem; }
+  .menu-toggle { flex-shrink: 0; }
+  .price-photo { display: none; }
+  html:not(.menu-ready) .site-header { position: static; }
+  html:not(.menu-ready) .nav-wrap { flex-wrap: wrap; }
+  html:not(.menu-ready) nav { width: 100%; }
+  html:not(.menu-ready) .menu {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .menu-toggle span { transition: none; }
+  .btn:hover, .btn:focus-visible { transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .price-groups details[open] table {
+    animation: price-unfold 180ms ease-out;
   }
 
-  .contact-photo-copy {
-    inset: auto 0.9rem 0.9rem 0.9rem;
-    padding: 1rem;
+  @keyframes price-unfold {
+    from { opacity: 0.75; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 
-  .hours-row {
-    align-items: start;
-    flex-direction: column;
-    gap: 0.2rem;
-  }
+  .header-booking:active { transform: translateY(1px); }
+}
 
-  .img-whatsapp {
-    width: 180px;
+/* The signature writes itself once on load, then settles into the cream fill. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-signature path {
+    stroke-width: 0.32;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    fill-opacity: 0;
+    animation:
+      signature-write 2.6s cubic-bezier(0.65, 0, 0.35, 1) 0.35s forwards,
+      signature-settle 0.9s cubic-bezier(0.22, 1, 0.36, 1) 2.55s forwards;
   }
+}
+
+@keyframes signature-write {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes signature-settle {
+  to { fill-opacity: 1; stroke-opacity: 0; }
+}
+
+/* Each photograph follows its own passage through the viewport. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% cover 55%) {
+    .hero-media {
+      animation: portrait-frame linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 55%;
+    }
+
+    .about .img, .price-photo, .contact-photo {
+      animation: salon-pan linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+
+    .contact-photo { animation-name: terrace-pan; }
+
+    .gallery-card {
+      --travel: clamp(8px, 2vw, 28px);
+      animation: gallery-drift linear both;
+      animation-timeline: view();
+    }
+
+    .gallery-card-two { animation-direction: reverse; }
+
+    .card {
+      position: relative;
+      border-top-color: transparent;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -1px 0 auto;
+      height: 1px;
+      background: var(--sand);
+      transform-origin: left;
+      animation: service-rule linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+  }
+}
+
+@keyframes portrait-frame {
+  from { clip-path: inset(7% 4% 0 round 40% 40% 4px 4px); }
+  to { clip-path: inset(0 round 40% 40% 4px 4px); }
+}
+
+@keyframes salon-pan {
+  from { object-position: 50% 40%; }
+  to { object-position: 50% 60%; }
+}
+
+@keyframes terrace-pan {
+  from { transform: translateY(1.5%) scale(1.04); }
+  to { transform: translateY(-1.5%) scale(1.04); }
+}
+
+@keyframes gallery-drift {
+  from { transform: translateY(var(--travel)); }
+  to { transform: translateY(calc(-1 * var(--travel))); }
+}
+
+@keyframes service-rule {
+  from { transform: scaleX(.18); }
+  to { transform: scaleX(1); }
+}
+
+/* Phones: the three salon photos become a swipeable strip of large images
+   instead of three small thumbnails. The next photo peeks in to invite a swipe. */
+@media (max-width: 560px) {
+  .gallery-section { padding-bottom: 3rem; }
+  .gallery-band {
+    width: 100%;
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+    padding-inline: 16px;
+    scrollbar-width: none;
+  }
+  .gallery-band::-webkit-scrollbar { display: none; }
+  .gallery-band:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .gallery-card {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+    animation: none;
+  }
+  .gallery-image { border-radius: 10px; }
 }

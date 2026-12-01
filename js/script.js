@@ -1,21 +1,20 @@
-const revealElements = document.querySelectorAll('.reveal');
 const menuToggle = document.querySelector('.menu-toggle');
 const siteMenu = document.querySelector('#site-menu');
 const siteMenuLinks = siteMenu ? siteMenu.querySelectorAll('a') : [];
 
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.2, rootMargin: '0px 0px -40px 0px' }
-);
+// The reopening notice is the source for both displays of the temporary hours.
+const hours = document.getElementById('salon-hours');
+const contactHours = document.getElementById('contact-hours');
+if (hours && contactHours) {
+  const copy = hours.cloneNode(true);
+  copy.removeAttribute('id');
+  contactHours.replaceChildren(copy);
+}
 
-revealElements.forEach((element) => observer.observe(element));
+// On wide screens there is room for the whole price list, so every group starts open.
+if (window.matchMedia('(min-width: 901px)').matches) {
+  document.querySelectorAll('.price-groups details').forEach((group) => { group.open = true; });
+}
 
 if (menuToggle && siteMenu) {
   const closeMenu = () => {
@@ -40,6 +39,15 @@ if (menuToggle && siteMenu) {
   siteMenuLinks.forEach((link) => {
     link.addEventListener('click', closeMenu);
   });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+      closeMenu();
+      menuToggle.focus();
+    }
+  });
+
+  document.documentElement.classList.add('menu-ready');
 
   window.addEventListener('resize', () => {
     if (window.innerWidth > 900) {
